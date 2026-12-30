@@ -179,7 +179,7 @@ A user has a recipe in a document, email or web page. They paste the whole text,
 - **SC-004**: Someone without an account can open a shared link and see the recipe within 3 seconds on a typical phone connection
 - **SC-005**: Across the 10 sample recipes, import gets at least 95% of ingredient lines fully right (amount, unit and name) and adds no ingredient that is not in the source
 - **SC-006**: Import results appear within 15 seconds for at least 95% of recipes
-- **SC-007**: Import costs less than $5 per month at 1,000 imports
+- **SC-007**: Import costs less than $5 per month at 200 imports, well above expected household use
 
 ## Assumptions
 

@@ -32,7 +32,7 @@ BE = `inventory-management-backend`, FE = `inventory-management-frontend`. Tests
 - [x] T017 FE Type check, tests, build, browser check
 - [x] T018 Help page entry: not needed, the help page only holds contact, privacy and terms
 
-## Phase 7: US5 Import (blocked: Bedrock model access)
-- [ ] T019 Test the model against the 10 sample recipes
-- [x] T020 BE Import endpoint (off until a model passes T019) with per-user and per-family limits
-- [ ] T021 FE Paste and review
+## Phase 7: US5 Import
+- [x] T019 Test the model against the 10 sample recipes
+- [x] T020 BE Import endpoint with per-user and per-family limits
+- [x] T021 FE Paste and review
