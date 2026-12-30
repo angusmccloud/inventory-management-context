@@ -1,0 +1,38 @@
+# Tasks: Recipes
+
+BE = `inventory-management-backend`, FE = `inventory-management-frontend`. Tests are written with or before each piece.
+
+## Phase 1: Foundations
+- [ ] T001 BE Recipe types and schemas, `src/types/recipe.ts`
+- [ ] T002 BE Keys and queries, `src/types/entities.ts`
+- [ ] T003 BE Units, combining and name matching with tests, `src/lib/measure.ts`
+- [ ] T004 FE Recipe types and quantity parse/scale/format with tests, `types/recipe.ts`, `lib/quantity.ts`
+
+## Phase 2: US1 Add and view
+- [ ] T005 BE Model and service with tests
+- [ ] T006 BE Signed-in handler with permission tests
+- [ ] T007 BE Template and warmup registry
+- [ ] T008 FE API client, navigation, list, view, add, edit and delete
+
+## Phase 3: US2 Scale
+- [ ] T009 FE Scale control in the recipe view with tests
+
+## Phase 4: US3 Shopping
+- [ ] T010 BE Fractional quantities and recipe references on shopping items
+- [ ] T011 BE Review and add service with merge, retry and conflict tests
+- [ ] T012 FE Review popup with tests
+- [ ] T013 FE Shopping list shows and accepts fractions, and shows recipe names
+
+## Phase 5: US4 Sharing
+- [ ] T014 BE Share, stop sharing and public endpoint with tests
+- [ ] T015 FE Share popup and public page
+
+## Phase 6: Checks
+- [ ] T016 BE Type check, tests, template validation, end-to-end run against DynamoDB Local
+- [ ] T017 FE Type check, tests, build, browser check
+- [ ] T018 Help page entry
+
+## Phase 7: US5 Import (blocked: Bedrock model access)
+- [ ] T019 Test the model against the 10 sample recipes
+- [ ] T020 BE Import endpoint with per-user and per-family limits
+- [ ] T021 FE Paste and review
