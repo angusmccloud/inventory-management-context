@@ -110,6 +110,25 @@ A user has a recipe in a document, email or web page. They paste the whole text,
 5. **Given** the import service is slow or unavailable, **When** the user imports, **Then** they see a clear message, keep their text, and can enter the recipe by hand
 6. **Given** a user or family that has reached the import limit, **When** they try again, **Then** they are told when they can import again
 
+---
+
+### User Story 6 - Organize recipes with categories and tags (Priority: P2)
+
+An admin sets up the family's own recipe categories (breakfast, dinner, cocktails) and tags (one-pan, fast, vegetarian) in Settings, next to stores and storage locations. Each recipe can have one category or none, and any number of tags. The family uses them to find a recipe.
+
+**Why this priority**: A long recipe list is hard to use without it, but recipes work on their own.
+
+**Independent Test**: Add a category and two tags in Settings, set them on a recipe, and find that recipe by filtering the list.
+
+**Acceptance Scenarios**:
+
+1. **Given** an admin in Settings, **When** they add, rename or delete a category or tag, **Then** the change shows on every recipe that uses it
+2. **Given** a recipe being added or edited, **When** the admin sets its category and tags, **Then** it has at most one category and any number of tags
+3. **Given** a category or tag in use, **When** an admin deletes it, **Then** they are asked to confirm, and the recipes stay without it
+4. **Given** a name already used by another category, **When** an admin adds it again with different capitals, **Then** it is refused with an explanation. The same name may be both a category and a tag
+5. **Given** recipes with categories and tags, **When** a family member filters by a category and two tags, **Then** only recipes with that category and both tags are listed
+6. **Given** a shared recipe link, **When** anyone opens it, **Then** its category and tags are not shown
+
 ### Edge Cases
 
 - Amounts such as "¼ cup + 2 tablespoons" scale as a whole and keep both units
@@ -162,9 +181,18 @@ A user has a recipe in a document, email or web page. They paste the whole text,
 - **FR-021**: Import MUST be limited per user and per family so that its cost stays predictable
 - **FR-022**: Pasted text MUST NOT be used to train third-party AI models, and users MUST be told that it is processed by an AI service
 
+**Categories and tags**
+
+- **FR-023**: Admins MUST be able to add, rename and delete their family's recipe categories and tags in Settings
+- **FR-024**: A recipe MUST have at most one category and MAY have any number of tags, all from the family's own lists
+- **FR-025**: Names MUST be unique within a family's categories and within its tags, ignoring capitals
+- **FR-026**: All family members MUST see a recipe's category and tags, and MUST be able to filter the recipe list by them
+- **FR-027**: Shared pages MUST NOT show categories or tags
+
 ### Key Entities
 
 - **Recipe**: Belongs to one family. Title, description, serving count, ordered ingredients, ordered steps, who created it and when it last changed
+- **Recipe Category / Recipe Tag**: A name in the family's own list. Deleting one never deletes a recipe
 - **Recipe Ingredient**: Part of a recipe. Name, amount, unit, preparation note, group heading, position
 - **Recipe Share Link**: Gives public, read-only access to one recipe. Active or turned off
 - **Shopping List Item** (existing): Gains fractional amounts and references to the recipes it was added for
@@ -184,7 +212,8 @@ A user has a recipe in a document, email or web page. They paste the whole text,
 ## Assumptions
 
 - Import accepts pasted text only. Photos, web addresses and file uploads can come later
-- Recipe photos, meal planning, nutrition, ratings, comments and tags are out of scope
+- Recipe photos, meal planning, nutrition, ratings and comments are out of scope
+- Import does not suggest a category or tags, and no starter categories or tags are created
 - Amounts within the same kind of measure (teaspoons, tablespoons, cups) can be combined. Converting between volume and weight is out of scope
 - Amounts and times inside the directions are not rewritten when scaling
 - Anyone with a share link can forward it. Saving a shared recipe into another family's account is out of scope

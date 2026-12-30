@@ -29,6 +29,17 @@ Success bodies are `{ data }`. Errors are `{ error: { code, message } }`.
 
 **POST /families/{familyId}/recipes/import** (admin): `{ text }`, up to 15,000 characters. Returns `{ recipe }`, or `{ recipe: null }` when the text has no recipe. Saves nothing. `amount` is text such as `1/4 cup + 2 tbsp`. 429 with `details.resetsAt` at the daily limit (20 per person, 50 per family). 503 when the AI service is off or fails.
 
+## Categories and tags: `/families/{familyId}/recipe-labels`
+
+| Method and path | Who | Result |
+|---|---|---|
+| `GET /` | member | `{ categories, tags }`, each `{ labelId, name }[]` sorted by name |
+| `POST /` | admin | 201 label. Body `{ kind: "category" or "tag", name }`. 409 if the name is taken or the list is full |
+| `PUT /{labelId}` | admin | Label. Body `{ name }`. 409 if the name is taken |
+| `DELETE /{labelId}` | admin | 204 |
+
+Recipes and recipe summaries include `categoryId` and `tagIds`. Create and update accept both, and drop ids that no longer exist.
+
 ## Public
 
 `GET /r/{shareId}` returns `{ title, description, servings, ingredients, steps }` and nothing else. 404 when unknown, turned off or deleted.

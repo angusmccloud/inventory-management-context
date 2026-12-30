@@ -36,3 +36,7 @@ BE = `inventory-management-backend`, FE = `inventory-management-frontend`. Tests
 - [x] T019 Test the model against the 10 sample recipes
 - [x] T020 BE Import endpoint with per-user and per-family limits
 - [x] T021 FE Paste and review
+
+## Phase 8: US6 Categories and tags
+- [x] T022 BE Labels model, service and endpoints, and category and tags on recipes, with tests
+- [x] T023 FE Settings tabs, recipe form, badges and list filters, with tests
