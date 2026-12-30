@@ -29,4 +29,4 @@ Created, turned off and deleted in the same transaction as the recipe change.
 ## Shopping list item (changed)
 - `quantity`: any number above 0 (was a whole number)
 - `recipes`: optional list of `{ recipeId, title }`
-- `appliedRequests`: optional, last 10 request ids, for safe retries
+- `appliedRequests`: optional, last 10 request ids, for safe retries. Internal, never returned
