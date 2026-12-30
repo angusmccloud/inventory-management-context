@@ -45,8 +45,7 @@ This separation provides clear boundaries between configuration/tooling, backend
 
 ### SpecKit Commands
 AI-assisted development commands available for multiple tools:
-- **`.roo/commands/`** - Roo Code SpecKit commands
-- **`.cursor/commands/`** - Cursor SpecKit commands
+- **`.claude/skills/`** - Claude Code skills
 - **`.github/prompts/`** and **`.github/agents/`** - GitHub Copilot commands
 
 ### Templates & Scripts
@@ -73,13 +72,9 @@ SpecKit provides a structured, AI-assisted development workflow with the followi
 
 ### Using SpecKit Commands
 
-**In Roo Code:**
-- Type `/` to see available commands
-- Select the desired SpecKit command
-
-**In Cursor:**
-- Use `Cmd+K` (Mac) or `Ctrl+K` (Windows/Linux)
-- Type the command name (e.g., `speckit.specify`)
+**In Claude Code:**
+- Start `claude` in this repository
+- Type `/speckit-` and pick a skill (e.g., `/speckit-specify`)
 
 **In GitHub Copilot Chat:**
 - Use `@workspace` to reference workspace context
@@ -206,7 +201,7 @@ The actual application codebase (in the backend and frontend repositories) uses:
 
 - **Frontend:** Next.js 16 with App Router, TypeScript 5 (strict mode), React Testing Library
 - **Backend:** AWS Lambda, AWS SAM, DynamoDB (single-table design)
-- **Runtime:** Node.js 20.x LTS
+- **Runtime:** Node.js 24.x (frontend), 26.x (backend Lambda)
 - **Testing:** Jest, React Testing Library
 - **Deployment:** AWS SAM, serverless architecture
 
@@ -238,7 +233,7 @@ All feature branches **MUST** follow this pattern:
 2. **Review Agent Guidance:** [`AGENTS.md`](AGENTS.md)
 3. **Follow the Onboarding Guide:** [`ONBOARDING.md`](ONBOARDING.md)
 4. **Use SpecKit Templates:** `.specify/templates/`
-5. **Leverage SpecKit Commands:** Available in `.roo/commands/`, `.cursor/commands/`, and `.github/prompts/`
+5. **Leverage SpecKit Commands:** Available in `.claude/skills/` and `.github/prompts/`
 
 ---
 

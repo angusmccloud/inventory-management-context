@@ -3,9 +3,11 @@
 This file is the **single source of truth** for manual additions to all AI agent context files.
 
 Any content added here will be synchronized to:
-- `AGENTS.md` (Roo Code)
-- `.cursor/rules/specify-rules.mdc` (Cursor IDE)
+- `AGENTS.md`
 - `.github/agents/copilot-instructions.md` (GitHub Copilot)
+- `.claude/config.md` (Claude)
+
+`CLAUDE.md` imports this file directly, so Claude always sees the current version.
 
 ## Manual Additions
 
@@ -13,10 +15,10 @@ Any content added here will be synchronized to:
 
 ## Build Tool & Deployment
 
-- **Frontend Build Tool**: Vite (NOT Webpack or Next.js built-in bundler)
-- **Frontend Deployment**: AWS S3 + CloudFront (NOT Vercel or other platforms)
-- **Build Command**: `npm run build` (uses Vite)
-- **Output Directory**: `dist/` (configured in `vite.config.ts`)
+- **Frontend Build Tool**: Next.js built-in bundler (there is no Vite in this project)
+- **Frontend Deployment**: AWS Amplify Hosting, running the Next.js server on Node 24. The app has server-rendered routes and API routes, so it is NOT a static S3 export
+- **Build Command**: `npm run build` (`next build`, outputs to `.next/`)
+- **Node.js**: frontend 24.x, backend Lambda 26.x (`Runtime` in `template.yaml`)
 
 ## Project-Specific Guidelines
 
@@ -28,10 +30,9 @@ Any content added here will be synchronized to:
 ## Common Patterns
 
 ### Frontend Development
-- Use Vite for fast HMR during development
-- Configure path aliases in `vite.config.ts`
-- Environment variables must be prefixed with `NEXT_PUBLIC_` or `VITE_`
-- Build output goes to `dist/` directory
+- Run `npm run dev` (`next dev`)
+- Configure path aliases in `tsconfig.json` (and mirror them in `jest.config.ts`)
+- Client-side environment variables must be prefixed with `NEXT_PUBLIC_`
 
 ### Authentication
 - All API endpoints require JWT Bearer token from AWS Cognito
@@ -52,7 +53,7 @@ Any content added here will be synchronized to:
 - Return appropriate HTTP status codes (400, 401, 403, 404, 500)
 
 ### Deployment
-- Frontend: Deploy to S3, invalidate CloudFront cache
+- Frontend: AWS Amplify Hosting
 - Backend: Deploy via AWS SAM (`sam deploy`)
 - Always run tests before deployment
 - Use environment-specific configurations (dev, staging, prod)

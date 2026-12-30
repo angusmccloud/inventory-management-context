@@ -21,7 +21,8 @@ The constitution at `.specify/memory/constitution.md` is the **NON-NEGOTIABLE** 
 
 - Next.js 16 with App Router
 - TypeScript 5 strict mode
-- Node.js 20.x LTS
+- Node.js 24.x (frontend); backend Lambda 26.x
+- React 19
 - AWS SAM for deployment
 - DynamoDB (single-table design)
 
@@ -32,11 +33,8 @@ Feature branches MUST follow pattern: `###-feature-name` (e.g., `001-user-auth`)
 ## SpecKit Workflow
 
 SpecKit commands are available for multiple AI assistants:
-- **Roo Code**: `.roo/commands/`
-- **Cursor**: `.cursor/commands/`
 - **GitHub Copilot**: `.github/prompts/` and `.github/agents/`
-- **Claude**: `.claude/commands/`
-- **Codex**: `.codex/prompts/`
+- **Claude**: `.claude/skills/` (invoked as `/speckit-specify`, `/speckit-plan`, ...)
 
 Available commands:
 - `speckit.constitution` - Create/update project constitution
@@ -47,11 +45,14 @@ Available commands:
 - `speckit.checklist` - Generate quality checklists
 - `speckit.analyze` - Cross-artifact consistency analysis
 - `speckit.implement` - Execute implementation tasks
+- `speckit.converge` - Assess the codebase and append remaining work as tasks (Claude and Copilot)
 - `speckit.taskstoissues` - Convert tasks to issues
+
+Claude and Copilot are managed by the `specify` CLI (`specify integration upgrade <key>`).
 
 ## Critical Gotchas
 
-1. Set `SPECIFY_FEATURE` env var when not using git for feature context
+1. The active feature is recorded in `.specify/feature.json` (per checkout, not committed); override it with `SPECIFY_FEATURE_DIRECTORY`
 2. Checklists validate **requirements**, NOT implementation
 3. Task format: `- [ ] [TaskID] [P?] [Story?] Description with file path`
 4. Templates are in `.specify/templates/`
@@ -65,7 +66,7 @@ When adding shared context that should apply to all AI agents:
 1. **Edit the shared source**: `.specify/memory/agent-shared-context.md`
 2. **Run the sync script**: `.specify/scripts/bash/sync-agent-contexts.sh`
 
-This ensures Cursor, Roo Code, GitHub Copilot, and Claude all receive the same guidelines.
+This ensures GitHub Copilot and Claude both receive the same guidelines.
 
 **Quick Reference**: See `.specify/AGENT-SYNC-QUICK-REFERENCE.md`
 **Full Documentation**: See `.specify/docs/agent-context-sync.md`

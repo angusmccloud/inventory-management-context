@@ -56,7 +56,7 @@ Claude's configuration follows the Context7 MCP pattern and references:
    - Critical gotchas
 
 3. **Shared Context**: `.specify/memory/agent-shared-context.md`
-   - Build tools (Vite, not Webpack)
+   - Build tools (Next.js built-in bundler)
    - Authentication patterns (AWS Cognito)
    - DynamoDB access patterns
    - Error handling standards
@@ -130,7 +130,7 @@ Claude is configured to work with:
 - **TypeScript 5** (strict mode, no implicit any)
 - **AWS SAM** for serverless deployment
 - **DynamoDB** with single-table design
-- **Node.js 20.x LTS**
+- **Node.js 24.x (frontend), 26.x (backend Lambda)**
 
 ### Key Principles
 

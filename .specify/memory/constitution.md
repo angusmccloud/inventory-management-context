@@ -1,6 +1,23 @@
 <!--
 SYNC IMPACT REPORT
 ===================
+Version Change: 1.2.6 → 1.2.7
+Rationale: Correct stack facts that never matched the code
+Date: 2026-12-29
+
+Changes Made:
+1. Replaced Vite with the Next.js built-in bundler; the project has never contained Vite
+2. Replaced static S3 hosting with AWS Amplify Hosting, as production runs
+3. Recorded Node.js 26 for Lambda and Node.js 24 for the frontend
+4. Brought the version footer (still 1.2.3) in line with this report
+
+Breaking Changes: No
+Migration Required: No
+
+---
+
+PREVIOUS VERSION: 1.2.6
+===================
 Version Change: 1.2.5 → 1.2.6
 Rationale: Add User Preference Storage Pattern to DynamoDB Best Practices - codifies Member entity for user settings
 Date: 2026-01-01
@@ -434,11 +451,11 @@ Follow-up TODOs: None - all templates are aligned with constitution principles
 ### Core Technologies
 
 - **Frontend Framework**: Next.js 16 with App Router
-- **Build Tool**: Vite (for frontend builds and development)
+- **Build Tool**: Next.js built-in bundler (`next build` / `next dev`)
 - **Language**: TypeScript 5 with strict mode enabled
-- **Runtime**: Node.js 24.x LTS
+- **Runtime**: Node.js 24.x (frontend), Node.js 26.x LTS (backend Lambda)
 - **Backend Deployment**: AWS SAM (Serverless Application Model)
-- **Frontend Deployment**: AWS S3 + CloudFront (static site hosting with CDN)
+- **Frontend Deployment**: AWS Amplify Hosting (server-rendered Next.js, not a static export)
 - **Database**: Amazon DynamoDB
 - **Testing**: Jest and React Testing Library
 - **Local Development**: Docker Engine (required for AWS SAM local testing)
@@ -654,10 +671,9 @@ interface ShoppingListItem {
 - Error handling MUST be comprehensive with appropriate error boundaries
 - Logging MUST be structured and include relevant context
 - Next.js data fetching and caching best practices MUST be followed
-- Vite MUST be used for frontend builds (NOT Webpack or other bundlers)
-- Vite build output MUST go to `dist/` directory
+- Frontend builds MUST use `next build` (output in `.next/`)
 - Environment variables MUST be used for all configuration
-- Frontend environment variables MUST be prefixed with `NEXT_PUBLIC_` or `VITE_`
+- Frontend environment variables that are exposed to the browser MUST be prefixed with `NEXT_PUBLIC_`; secrets MUST NOT use that prefix
 - Code MUST follow consistent formatting (use Prettier or similar)
 - UI MUST meet WCAG 2.1 AA color-contrast requirements; white-on-white or other low-contrast text/background combinations are prohibited and form elements MUST retain visible focus states
 - Automated accessibility checks (e.g., axe) MUST run in CI for new or changed pages/components and block merges on failures
@@ -744,7 +760,7 @@ interface ShoppingListItem {
 - Linting MUST pass with no errors (warnings acceptable with justification)
 - All tests MUST pass
 - Type checking (`npm run type-check`) MUST pass in CI for every pull request
-- Vite production build (`npm run build`) MUST succeed in CI for every pull request
+- Production build (`npm run build`) MUST succeed in CI for every pull request
 - Code coverage MUST meet requirements (80% for critical paths)
 - Security audit MUST show no high-severity vulnerabilities
 
@@ -782,12 +798,9 @@ interface ShoppingListItem {
 - Deployments MUST follow blue-green or canary patterns for production
 - Rollback procedures MUST be documented and tested
 
-**Frontend Deployment** (AWS S3 + CloudFront):
-- Frontend MUST be deployed to AWS S3 as static assets
-- CloudFront MUST be used for CDN and HTTPS
-- CloudFront cache MUST be invalidated after each deployment
-- S3 bucket MUST be configured for static website hosting
-- SPA routing MUST be handled via CloudFront error pages (404 → index.html)
+**Frontend Deployment** (AWS Amplify Hosting):
+- Frontend MUST be deployed through AWS Amplify Hosting; dynamic routes and API routes rule out a static S3 export
+- The frontend Node.js version MUST be one that Amplify Hosting supports
 - Third-party platforms (e.g., Vercel, Netlify) MUST NOT be used
 
 **Backend Deployment** (AWS SAM):
@@ -811,4 +824,4 @@ This constitution supersedes all other development practices and guidelines. All
 - Technical debt MUST be tracked and addressed systematically
 - Regular constitutional reviews MUST occur quarterly
 
-**Version**: 1.2.3 | **Ratified**: 2025-12-08 | **Last Amended**: 2025-12-30
+**Version**: 1.2.7 | **Ratified**: 2025-12-08 | **Last Amended**: 2026-12-29
