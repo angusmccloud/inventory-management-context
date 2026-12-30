@@ -34,5 +34,5 @@ BE = `inventory-management-backend`, FE = `inventory-management-frontend`. Tests
 
 ## Phase 7: US5 Import (blocked: Bedrock model access)
 - [ ] T019 Test the model against the 10 sample recipes
-- [ ] T020 BE Import endpoint with per-user and per-family limits
+- [x] T020 BE Import endpoint (off until a model passes T019) with per-user and per-family limits
 - [ ] T021 FE Paste and review

@@ -27,6 +27,8 @@ Success bodies are `{ data }`. Errors are `{ error: { code, message } }`.
 
 `scale` is above 0 and at most 100.
 
+**POST /families/{familyId}/recipes/import** (admin): `{ text }`, up to 15,000 characters. Returns `{ recipe }`, or `{ recipe: null }` when the text has no recipe. Saves nothing. `amount` is text such as `1/4 cup + 2 tbsp`. 429 with `details.resetsAt` at the daily limit (20 per person, 50 per family). 503 when the AI service is off or fails.
+
 ## Public
 
 `GET /r/{shareId}` returns `{ title, description, servings, ingredients, steps }` and nothing else. 404 when unknown, turned off or deleted.

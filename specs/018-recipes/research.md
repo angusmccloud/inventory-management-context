@@ -37,4 +37,13 @@
 **Rationale**: Direct lookup without the family id in the address, unlike dashboard links. Turning sharing off deletes the item, so an old link can never work again.
 
 ## Import model (phase 2)
-Claude Haiku 5.5 on Amazon Bedrock is preferred: estimated $1-2 per 1,000 recipes, inside the existing AWS account. To be confirmed against the sample recipes once access is active.
+**Status**: Not chosen. The endpoint exists but is off until `RecipeImportModelId` is set.
+
+Tested 2026-12-29 on the 10 sample recipes plus flattened text, a non-recipe and planted instructions:
+
+- **Claude Haiku 5.5, GPT-6 Luna** (preferred): refused by AWS, "not available for this account"
+- **gpt-oss-120b**: rejected, enforced JSON output is broken (doubled opening brace)
+- **Qwen3 Next 80B**: rejected, loses most amounts and follows planted instructions
+- **Mistral Large 3**: rejected. Valid JSON in the first test, but through the real code 3 of 39 calls failed, some amounts were dropped, and planted instructions were followed once in 3
+
+A model must return valid JSON every time over three runs, get 95% of ingredient lines right, invent nothing, answer within 15 seconds, and cost under $5 per 1,000 imports.
