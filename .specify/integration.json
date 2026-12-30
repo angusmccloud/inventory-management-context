@@ -1,0 +1,24 @@
+{
+  "version": "1.5.1",
+  "integration_state_schema": 1,
+  "installed_integrations": [
+    "claude",
+    "copilot"
+  ],
+  "integration_settings": {
+    "claude": {
+      "script": "sh",
+      "invoke_separator": "-"
+    },
+    "copilot": {
+      "script": "sh",
+      "raw_options": "--commands",
+      "parsed_options": {
+        "commands": true
+      },
+      "invoke_separator": "."
+    }
+  },
+  "integration": "claude",
+  "default_integration": "claude"
+}

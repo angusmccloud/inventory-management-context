@@ -8,7 +8,7 @@ Follow all guidelines defined in `inventory-management-context/.specify/memory/c
 - Language: TypeScript 5 (strict mode)
 - Database: DynamoDB (single-table design pattern)
 - Deployment: AWS SAM (serverless)
-- Runtime: Node.js 20.x LTS
+- Runtime: Node.js 24.x (frontend), 26.x (backend Lambda)
 
 ## When coding:
 1. Check constitution for architecture decisions
@@ -30,7 +30,7 @@ When adding shared context that should apply to all AI agents:
 1. **Edit the shared source**: `.specify/memory/agent-shared-context.md`
 2. **Run the sync script**: `.specify/scripts/bash/sync-agent-contexts.sh`
 
-This ensures Cursor, Roo Code, GitHub Copilot, and Claude all receive the same guidelines.
+This ensures GitHub Copilot and Claude both receive the same guidelines.
 
 **Quick Reference**: See `.specify/AGENT-SYNC-QUICK-REFERENCE.md`
 **Full Documentation**: See `.specify/docs/agent-context-sync.md`
@@ -39,10 +39,10 @@ This ensures Cursor, Roo Code, GitHub Copilot, and Claude all receive the same g
 
 ## Build Tool & Deployment
 
-- **Frontend Build Tool**: Vite (NOT Webpack or Next.js built-in bundler)
-- **Frontend Deployment**: AWS S3 + CloudFront (NOT Vercel or other platforms)
-- **Build Command**: `npm run build` (uses Vite)
-- **Output Directory**: `dist/` (configured in `vite.config.ts`)
+- **Frontend Build Tool**: Next.js built-in bundler (there is no Vite in this project)
+- **Frontend Deployment**: AWS Amplify Hosting, running the Next.js server on Node 24. The app has server-rendered routes and API routes, so it is NOT a static S3 export
+- **Build Command**: `npm run build` (`next build`, outputs to `.next/`)
+- **Node.js**: frontend 24.x, backend Lambda 26.x (`Runtime` in `template.yaml`)
 
 ## Project-Specific Guidelines
 
@@ -54,10 +54,9 @@ This ensures Cursor, Roo Code, GitHub Copilot, and Claude all receive the same g
 ## Common Patterns
 
 ### Frontend Development
-- Use Vite for fast HMR during development
-- Configure path aliases in `vite.config.ts`
-- Environment variables must be prefixed with `NEXT_PUBLIC_` or `VITE_`
-- Build output goes to `dist/` directory
+- Run `npm run dev` (`next dev`)
+- Configure path aliases in `tsconfig.json` (and mirror them in `jest.config.ts`)
+- Client-side environment variables must be prefixed with `NEXT_PUBLIC_`
 
 ### Authentication
 - All API endpoints require JWT Bearer token from AWS Cognito
@@ -78,7 +77,7 @@ This ensures Cursor, Roo Code, GitHub Copilot, and Claude all receive the same g
 - Return appropriate HTTP status codes (400, 401, 403, 404, 500)
 
 ### Deployment
-- Frontend: Deploy to S3, invalidate CloudFront cache
+- Frontend: AWS Amplify Hosting
 - Backend: Deploy via AWS SAM (`sam deploy`)
 - Always run tests before deployment
 - Use environment-specific configurations (dev, staging, prod)

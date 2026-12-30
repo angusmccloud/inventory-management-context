@@ -36,9 +36,9 @@ Before you begin, ensure you have the following installed:
    /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
    ```
 
-2. **Install Node.js 20.x**:
+2. **Install Node.js 24.x**:
    ```bash
-   brew install node@20
+   brew install node@24
    ```
 
 3. **Install AWS CLI**:
@@ -134,7 +134,6 @@ find .specify/scripts/bash -name "*.sh" -exec dos2unix {} \;
 Install these extensions for the best development experience:
 - **GitHub Copilot** (`github.copilot`) - AI-powered code completion
 - **GitHub Copilot Chat** (`github.copilot-chat`) - AI chat assistant
-- **Roo Cline** (`roocode.roo-cline`) - AI-assisted development with SpecKit support
 
 ## 🚀 Repository Setup
 
@@ -202,8 +201,7 @@ Create a file named `ATL-Inventory.code-workspace` in the `ATL-Inventory` direct
   "extensions": {
     "recommendations": [
       "github.copilot",
-      "github.copilot-chat",
-      "roocode.roo-cline"
+      "github.copilot-chat"
     ]
   }
 }
@@ -252,8 +250,7 @@ VSCode will now show all three repositories in the sidebar with their designated
 **Key Contents**:
 - [`.specify/memory/constitution.md`](.specify/memory/constitution.md) - **NON-NEGOTIABLE** project constitution (authoritative source for all development decisions)
 - [`AGENTS.md`](AGENTS.md) - Guidance for AI assistants working with the codebase
-- `.roo/commands/` - SpecKit commands for Roo Code
-- `.cursor/commands/` - SpecKit commands for Cursor
+- `.claude/skills/` - SpecKit skills for Claude Code
 - `.github/prompts/` and `.github/agents/` - SpecKit commands for GitHub Copilot
 - `.specify/templates/` - Templates for specifications, plans, tasks, and checklists
 - `.specify/scripts/bash/` - Automation scripts
@@ -298,7 +295,7 @@ This is the **NON-NEGOTIABLE** authority for all development decisions. **Always
 
 **File**: [`AGENTS.md`](AGENTS.md)
 
-Provides guidance to AI assistants (GitHub Copilot, Roo Code, Cursor) when working with the codebase. Includes:
+Provides guidance to AI assistants (GitHub Copilot, Claude Code) when working with the codebase. Includes:
 - Repository type identification
 - Technology stack overview
 - Feature branch conventions
@@ -431,7 +428,7 @@ When adding shared context that should apply to all AI agents:
 1. **Edit the shared source**: `.specify/memory/agent-shared-context.md`
 2. **Run the sync script**: `.specify/scripts/bash/sync-agent-contexts.sh`
 
-This ensures Cursor, Roo Code, and GitHub Copilot all receive the same guidelines.
+This ensures GitHub Copilot and Claude both receive the same guidelines.
 
 **Quick Reference**: See `.specify/AGENT-SYNC-QUICK-REFERENCE.md`
 **Full Documentation**: See `.specify/docs/agent-context-sync.md`
@@ -443,18 +440,13 @@ This ensures Cursor, Roo Code, and GitHub Copilot all receive the same guideline
 1. **Constitution** - [`.specify/memory/constitution.md`](.specify/memory/constitution.md) - Start here for all architectural decisions
 2. **AGENTS.md** - [`AGENTS.md`](AGENTS.md) - AI assistant guidance and quick reference
 3. **Templates** - `.specify/templates/` - Use these for consistent documentation
-4. **SpecKit Commands** - Available in `.roo/commands/`, `.cursor/commands/`, and `.github/prompts/`
+4. **SpecKit Commands** - Available in `.claude/skills/` and `.github/prompts/`
 
 ### Using SpecKit Commands
 
-**In Roo Code**:
-- Type `/` to see available commands
-- Select the desired SpecKit command
-- Follow the prompts
-
-**In Cursor**:
-- Use `Cmd+K` (Mac) or `Ctrl+K` (Windows/Linux)
-- Type the command name (e.g., `speckit.specify`)
+**In Claude Code**:
+- Start `claude` in this repository
+- Type `/speckit-` and pick a skill (e.g., `/speckit-specify`)
 - Follow the prompts
 
 **In GitHub Copilot Chat**:

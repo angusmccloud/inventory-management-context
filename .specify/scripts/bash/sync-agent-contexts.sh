@@ -19,15 +19,14 @@ set -o pipefail
 SCRIPT_DIR="$(CDPATH="" cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 source "$SCRIPT_DIR/common.sh"
 
-# Get all paths and variables from common functions
-eval $(get_feature_paths)
+# Only the repo root is needed; get_feature_paths requires an active feature
+REPO_ROOT="$(get_repo_root)"
 
 # Shared context source of truth
 SHARED_CONTEXT_FILE="$REPO_ROOT/.specify/memory/agent-shared-context.md"
 
 # Agent-specific file paths
-ROO_FILE="$REPO_ROOT/AGENTS.md"
-CURSOR_FILE="$REPO_ROOT/.cursor/rules/specify-rules.mdc"
+AGENTS_FILE="$REPO_ROOT/AGENTS.md"
 COPILOT_FILE="$REPO_ROOT/.github/agents/copilot-instructions.md"
 CLAUDE_FILE="$REPO_ROOT/.claude/config.md"
 
@@ -93,7 +92,7 @@ sync_shared_context_to_agents() {
     # Update each agent file
     local updated_count=0
     
-    for agent_file in "$ROO_FILE" "$CURSOR_FILE" "$COPILOT_FILE" "$CLAUDE_FILE"; do
+    for agent_file in "$AGENTS_FILE" "$COPILOT_FILE" "$CLAUDE_FILE"; do
         if [[ -f "$agent_file" ]]; then
             log_info "Updating $(basename "$agent_file")..."
             
@@ -140,7 +139,7 @@ extract_from_agent_to_shared() {
     local extracted_content=""
     local source_agent=""
     
-    for agent_file in "$CURSOR_FILE" "$ROO_FILE" "$COPILOT_FILE" "$CLAUDE_FILE"; do
+    for agent_file in "$AGENTS_FILE" "$COPILOT_FILE" "$CLAUDE_FILE"; do
         if [[ -f "$agent_file" ]]; then
             if extracted_content=$(extract_manual_additions_from_file "$agent_file"); then
                 source_agent=$(basename "$agent_file")
@@ -195,8 +194,7 @@ OPTIONS:
     --help       Show this help message
 
 AGENT FILES:
-    - AGENTS.md (Roo Code)
-    - .cursor/rules/specify-rules.mdc (Cursor IDE)
+    - AGENTS.md
     - .github/agents/copilot-instructions.md (GitHub Copilot)
     - .claude/config.md (Claude)
 

@@ -27,7 +27,7 @@ if [ -z "$TOOL" ]; then
     echo "Available tools:"
     ls -1 "$MCP_DIR/adapters/" | sed 's/^/  - /'
     echo ""
-    echo "Example: ./setup-tool.sh cursor"
+    echo "Example: ./setup-tool.sh claude"
     exit 1
 fi
 
@@ -46,25 +46,6 @@ echo ""
 
 # Install adapter based on tool
 case $TOOL in
-    cursor)
-        echo "📝 Installing Cursor adapter..."
-        
-        # Backend
-        cp "$ADAPTER_DIR/.cursorrules" "$PROJECT_ROOT/inventory-management-backend/.cursorrules"
-        echo "   ✅ Backend: .cursorrules installed"
-        
-        # Frontend
-        cp "$ADAPTER_DIR/.cursorrules" "$PROJECT_ROOT/inventory-management-frontend/.cursorrules"
-        echo "   ✅ Frontend: .cursorrules installed"
-        
-        echo ""
-        echo "✅ Cursor configured successfully!"
-        echo ""
-        echo "Configuration files:"
-        echo "   inventory-management-backend/.cursorrules"
-        echo "   inventory-management-frontend/.cursorrules"
-        ;;
-        
     copilot)
         echo "📝 Installing GitHub Copilot adapter..."
         

@@ -24,11 +24,7 @@ coverage/
 *.sublime-project
 *.sublime-workspace
 
-# Spec/tooling
-.specify/
-.roo/
-.codex/
-.cursorrules
+# Spec/tooling (.specify/ has its own .gitignore)
 
 # Misc
 *.log

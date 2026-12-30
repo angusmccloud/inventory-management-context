@@ -73,7 +73,7 @@ This will:
 - TypeScript 5 (strict mode)
 - AWS SAM (serverless deployment)
 - DynamoDB (single-table design)
-- Node.js 20.x LTS
+- Node.js 24.x (frontend), 26.x (backend Lambda)
 
 ## Key Principles
 
